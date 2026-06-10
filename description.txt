@@ -1,0 +1,7 @@
+Create a web page that has a text area for text input and a paperclip to upload images.  The text is processed by the
+  qwen3-coder-next:latest LLM and the uploaded image is prodessed by the gemma3:27b LLM, the output of which is also
+  processed by the qwen3-coder-next:lates LLM.  The prompt for the qwen3-coder-next:latest model is [Pasted text #1 +149
+  lines], and the prompt for the gemma3:27b is "Extract the text from this image, if any. Return only the text with no
+  commentary or extra separators, but include line separators if they're in the image. DO NOT interpret, translate, or say
+  more about the text. Start your answer with the first word recognized, and end your answer with the last word
+  recognized."  The output should be a JSON object detailing the results of the gemma3:27b model.

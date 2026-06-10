@@ -1,0 +1,14 @@
+{
+  "name": "js-text-image",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Text + image capture web page that pipes input through Ollama (gemma3:27b OCR + qwen3-coder-next:latest extraction).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^2.0.1"
+  }
+}

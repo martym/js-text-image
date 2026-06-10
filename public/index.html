@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capture · text + image</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Capture</h1>
+    <p class="subtitle">
+      Type something, attach an image, or both. Text and OCR results are sent
+      to <code>qwen3-coder-next:latest</code> for structured extraction.
+    </p>
+
+    <form id="capture-form">
+      <label for="text" class="sr-only">Text</label>
+      <textarea
+        id="text"
+        name="text"
+        rows="10"
+        placeholder="Type a note, event, recipe, list&hellip;"
+      ></textarea>
+
+      <div class="attachments" id="attachments" hidden>
+        <img id="thumb" alt="">
+        <span id="filename"></span>
+        <button type="button" id="clear-file" aria-label="Remove image">&times;</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="attach-btn" class="icon-btn" aria-label="Attach image" title="Attach image">
+          <span aria-hidden="true">&#128206;</span>
+        </button>
+        <input type="file" id="image" name="image" accept="image/*" hidden>
+        <button type="submit" id="submit-btn">Submit</button>
+      </div>
+    </form>
+
+    <section id="status" class="status" hidden></section>
+
+    <section id="results" hidden>
+      <div class="result-block">
+        <h2>OCR <span class="muted">(gemma3:27b)</span></h2>
+        <pre id="ocr-out"></pre>
+      </div>
+      <div class="result-block">
+        <h2>Extraction <span class="muted">(qwen3-coder-next:latest)</span></h2>
+        <pre id="extraction-out"></pre>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
